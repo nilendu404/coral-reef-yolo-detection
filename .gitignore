@@ -47,3 +47,5 @@ data/
 # Temporary files
 *.tmp
 *.temp
+
+!demo/coral_detection_demo.mp4
