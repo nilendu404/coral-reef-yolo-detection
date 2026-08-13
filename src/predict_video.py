@@ -1,13 +1,18 @@
+import argparse
 from ultralytics import YOLO
 
-# Load trained model
-model = YOLO("weights/best.pt")
+parser = argparse.ArgumentParser(description="Run coral detection on an underwater video.")
+parser.add_argument("--source", required=True, help="Input video path")
+parser.add_argument("--model", default="weights/best.pt", help="YOLO weights")
+parser.add_argument("--conf", type=float, default=0.25, help="Confidence threshold")
+args = parser.parse_args()
 
-# Detect objects in underwater video
+model = YOLO(args.model)
+
 model.predict(
-    source="demo/input.mp4",
-    conf=0.16,
+    source=args.source,
+    conf=args.conf,
     imgsz=640,
     save=True,
-    show=True
+    show=True,
 )
