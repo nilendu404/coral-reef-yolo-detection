@@ -1,0 +1,27 @@
+# Update these paths for your local machine.
+#
+# Example Windows:
+# path: E:/yolo/coral_dataset
+#
+# Example Linux:
+# path: /home/user/coral_dataset
+#
+# Expected structure:
+# path/
+# ├── images/train
+# ├── images/val
+# ├── labels/train
+# └── labels/val
+
+path: /path/to/coral_dataset
+
+train: images/train
+val: images/val
+
+names:
+  0: Band disease
+  1: Bleached Coral
+  2: Fish
+  3: Healthy Coral
+  4: Scuba Diver
+  5: White Pox Disease
